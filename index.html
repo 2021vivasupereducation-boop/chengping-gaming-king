@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>承品游戏王 - F1 Sejarah KSSM</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar game-topbar">
+        <section class="top-player-card">
+          <div class="player-avatar" aria-hidden="true"></div>
+          <div>
+            <strong id="topStudentName">Aiman Hakimi</strong>
+            <span id="topStudentForm">Form 1 Bestari</span>
+            <div class="top-level-row">
+              <b id="topPlayerLevel">Level 1</b>
+              <div class="top-xp-track"><div id="topPlayerXp"></div></div>
+              <small id="topPlayerXpText">0 / 900 XP</small>
+            </div>
+          </div>
+        </section>
+
+        <div class="brand game-title">
+          <h1>承品游戏王</h1>
+        </div>
+
+        <nav class="top-actions" aria-label="Main">
+          <div class="top-coin-card"><span>Coins</span><strong id="topCoins">0</strong></div>
+          <button class="top-icon-button" id="studentModeBtn" type="button"><span>🎁</span>Misi</button>
+          <button class="top-icon-button" id="petModeBtn" type="button"><span>✅</span>Garden</button>
+          <button class="top-icon-button" id="teacherModeBtn" type="button"><span>⚙</span>Teacher</button>
+          <button class="top-icon-button" id="copyLinkBtn" type="button"><span>🔗</span>Link</button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="screen active" id="welcomeScreen">
+          <div class="welcome-grid">
+            <div class="intro-panel">
+              <div class="map-line" aria-hidden="true"></div>
+              <div class="cover-strip no-logo-cover">
+                <div class="cover-title">
+                  <span>F1 Sejarah KSSM · Pet Battle Quiz</span>
+                  <strong>承品游戏王</strong>
+                </div>
+              </div>
+              <h2>答题养神兽，挑战全班。</h2>
+              <p>
+                选择要复习的 Bab，完成任务、收集 XP、挑战 streak。学生只看到排行榜，详细资料只给老师用 PIN 查看。
+              </p>
+              <form class="join-card" id="joinForm">
+                <label>
+                  Nama murid
+                  <input id="studentName" name="studentName" autocomplete="name" placeholder="Contoh: Aiman Hakimi" required />
+                </label>
+                <label>
+                  Form / Kelas
+                  <input id="formName" name="formName" placeholder="Contoh: Form 1 / 1 Bestari" required />
+                </label>
+                <label>
+                  No. telefon
+                  <input id="phoneNumber" name="phoneNumber" inputmode="tel" autocomplete="tel" placeholder="Contoh: 0123456789" required />
+                </label>
+                <label>
+                  Pilih Bab
+                  <select id="chapterSelect" name="chapterSelect" required></select>
+                </label>
+                <fieldset class="mode-field">
+                  <legend>Pilih Game Mode</legend>
+                  <div class="mode-grid" id="modeGrid">
+                    <label class="mode-card selected">
+                      <input type="radio" name="gameMode" value="classic" checked />
+                      <span class="mode-icon">XP</span>
+                      <strong>Classic Quest</strong>
+                      <small>Kumpul XP dan streak.</small>
+                    </label>
+                    <label class="mode-card">
+                      <input type="radio" name="gameMode" value="rush" />
+                      <span class="mode-icon">20</span>
+                      <strong>Time Rush</strong>
+                      <small>Laju jawab, bonus lebih tinggi.</small>
+                    </label>
+                    <label class="mode-card">
+                      <input type="radio" name="gameMode" value="boss" />
+                      <span class="mode-icon">HP</span>
+                      <strong>Boss Battle</strong>
+                      <small>Jawab betul untuk serang boss.</small>
+                    </label>
+                    <label class="mode-card">
+                      <input type="radio" name="gameMode" value="treasure" />
+                      <span class="mode-icon">?</span>
+                      <strong>Treasure Hunt</strong>
+                      <small>Buka peti dan cari bonus.</small>
+                    </label>
+                  </div>
+                </fieldset>
+                <button class="start-button" type="submit">Start Mission</button>
+              </form>
+
+              <section class="lobby-food-shop">
+                <h3>Pet Food Shop</h3>
+                <div class="lobby-food-row"><span>🥩 Daging Premium</span><strong>50 coins</strong></div>
+                <div class="lobby-food-row"><span>🍎 Buah Tenaga</span><strong>30 coins</strong></div>
+                <div class="lobby-food-row"><span>🧪 Ramuan Latihan</span><strong>40 coins</strong></div>
+                <button class="shop-more-button" id="lobbyShopBtn" type="button">Shop Lain</button>
+              </section>
+            </div>
+
+            <section class="lobby-pet-cover">
+              <div class="lobby-pet-info">
+                <span>Current Guardian</span>
+                <h3 id="lobbyPetName">Naga Zamrud</h3>
+                <p id="lobbyPetLore">答题赚 coins，喂养进化后挑战同学宠物。</p>
+                <div class="lobby-stats">
+                  <div><strong id="lobbyPetLevel">Lv 1</strong><span>Level</span></div>
+                  <div><strong id="lobbyPetAttack">25</strong><span>Attack</span></div>
+                  <div><strong id="lobbyPetCoins">0</strong><span>Coins</span></div>
+                </div>
+              </div>
+              <div class="lobby-pet-stage" id="lobbyPetStage"></div>
+              <div class="lobby-pet-actions">
+                <button class="pet-action-button" id="lobbyFeedBtn" type="button">Feed</button>
+                <button class="pet-action-button" id="lobbyBattleBtn" type="button">Battle</button>
+              </div>
+            </section>
+
+            <aside class="score-preview" aria-label="Game summary">
+              <div class="stat-card hero-stat">
+                <span>Total XP</span>
+                <strong id="previewTotalXp">0</strong>
+              </div>
+              <div class="stat-card">
+                <span>Games Played</span>
+                <strong id="previewGames">0</strong>
+              </div>
+              <div class="mini-leaderboard">
+                <div class="panel-heading">
+                  <h3>Leaderboard</h3>
+                  <span>Local</span>
+                </div>
+                <ol id="welcomeLeaderboard"></ol>
+              </div>
+              <div class="mission-card">
+                <h3>Bab Mission</h3>
+                <p id="missionHint">Pilih Bab, jawab soalan, kumpul XP.</p>
+              </div>
+              <div class="mission-card">
+                <h3>Game Mode</h3>
+                <p id="modeHint">Classic Quest: sesuai untuk ulang kaji biasa.</p>
+              </div>
+              <button class="class-battle-button" id="classBattleBtn" type="button">
+                Class Pet Battle
+                <span>挑战同学宠物</span>
+              </button>
+            </aside>
+          </div>
+
+          <section class="lobby-collection">
+            <div class="lobby-section-heading">
+              <h3>Koleksi Pet Kelas</h3>
+              <span id="lobbyCollectionCount">0 / 100</span>
+            </div>
+            <div class="lobby-pet-rail" id="lobbyPetRail"></div>
+          </section>
+
+          <section class="lobby-bottom-bar">
+            <div><strong>📋 Misi Harian</strong><span>3 / 5 selesai</span></div>
+            <div><strong>🔥 Streak</strong><span id="bottomStreak">0 hari</span></div>
+            <div><strong>🏅 Pencapaian</strong><span id="bottomAchievement">0 / 30</span></div>
+            <button type="button" id="dailyGiftBtn">🎁 Hadiah Harian</button>
+          </section>
+        </section>
+
+        <section class="screen" id="gameScreen">
+          <div class="game-layout">
+            <section class="quiz-stage" aria-live="polite">
+              <div class="question-ribbon" id="questionCounter">Soalan 1/10</div>
+              <div class="question-card">
+                <div class="topic-row">
+                  <span id="topicLabel">Topic</span>
+                  <span id="timerLabel">20s</span>
+                </div>
+                <div class="mission-status">
+                  <div>
+                    <span>Mission</span>
+                    <strong id="missionLabel">Bab</strong>
+                  </div>
+                  <div class="progress-track">
+                    <div id="progressBar"></div>
+                  </div>
+                </div>
+                <div class="arena-panel" id="arenaPanel">
+                  <div>
+                    <span id="modeLabel">Classic Quest</span>
+                    <strong id="arenaTitle">XP Mission</strong>
+                  </div>
+                  <div class="arena-track">
+                    <div id="arenaBar"></div>
+                  </div>
+                  <small id="arenaText">Jawab betul untuk naikkan XP.</small>
+                </div>
+                <h2 id="questionText"></h2>
+                <div class="answers" id="answerGrid"></div>
+                <div class="feedback" id="feedbackBox" hidden></div>
+                <div class="effect-layer" id="effectLayer" aria-hidden="true"></div>
+                <div class="quiz-actions">
+                  <button class="primary-button next-button" id="nextQuestionBtn" type="button" hidden>Next Question</button>
+                </div>
+              </div>
+            </section>
+
+            <aside class="hud-panel">
+              <div class="student-card">
+                <span>Pelajar</span>
+                <strong id="playerName">-</strong>
+                <small id="playerClass">-</small>
+                <small id="playerPhone">-</small>
+              </div>
+              <div class="hud-grid">
+                <div class="stat-card">
+                  <span>XP</span>
+                  <strong id="currentXp">0</strong>
+                </div>
+                <div class="stat-card">
+                  <span>Streak</span>
+                  <strong id="currentStreak">0</strong>
+                </div>
+              </div>
+              <div class="badge-panel">
+                <h3>Badges</h3>
+                <div class="badges" id="badgeList"></div>
+              </div>
+              <div class="combo-panel">
+                <h3>Mission Log</h3>
+                <p id="comboText">Jawab dengan teliti untuk aktifkan combo.</p>
+              </div>
+              <div class="power-panel">
+                <h3>Power Meter</h3>
+                <div class="power-track"><div id="powerBar"></div></div>
+                <p id="powerText">Power akan aktif selepas 3 jawapan betul.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen" id="resultScreen">
+          <div class="result-card">
+            <span class="result-label">Mission Complete</span>
+            <h2 id="resultTitle">Tahniah!</h2>
+            <p id="resultSummary"></p>
+            <div class="result-stats">
+              <div>
+                <span>Score</span>
+                <strong id="finalScore">0/10</strong>
+              </div>
+              <div>
+                <span>XP Earned</span>
+                <strong id="finalXp">0</strong>
+              </div>
+              <div>
+                <span>Coins</span>
+                <strong id="finalCoins">0</strong>
+              </div>
+              <div>
+                <span>Total XP</span>
+                <strong id="finalTotalXp">0</strong>
+              </div>
+            </div>
+            <div class="review-list" id="reviewList"></div>
+            <div class="result-actions">
+              <button class="primary-button" id="playAgainBtn" type="button">Play Again</button>
+              <button class="ghost-button light" id="openPetsBtn" type="button">Feed Pet</button>
+              <button class="ghost-button light" id="backHomeBtn" type="button">Back Home</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="petScreen">
+          <div class="pet-layout">
+            <div class="pet-header">
+              <div>
+                <h2>班级神兽园</h2>
+                <p>第一只神兽随机获得。Level 2 进化，Level 5 最终形态；满级后才可以从 100 只神兽里选择下一只。</p>
+              </div>
+              <div class="pet-wallet">
+                <span>Coins</span>
+                <strong id="petCoins">0</strong>
+              </div>
+            </div>
+
+            <div class="pet-main">
+              <section class="active-pet-panel">
+                <div class="active-pet-avatar" id="activePetAvatar"></div>
+                <div>
+                  <span class="pet-kicker">Current Guardian</span>
+                  <h3 id="activePetName">Belum ada pet</h3>
+                  <p id="activePetLore">Pilih satu神兽开始养成。</p>
+                  <div class="pet-progress">
+                    <div id="activePetProgress"></div>
+                  </div>
+                  <p id="activePetLevel">Level 0 / 10</p>
+                </div>
+              </section>
+
+              <aside class="food-shop">
+                <h3>Food Shop</h3>
+                <button class="food-button" data-food="berry" type="button">
+                  <span>灵果</span><strong>20 coins</strong><small>+18 EXP</small>
+                </button>
+                <button class="food-button" data-food="meat" type="button">
+                  <span>神兽肉干</span><strong>45 coins</strong><small>+45 EXP</small>
+                </button>
+                <button class="food-button" data-food="elixir" type="button">
+                  <span>升级灵药</span><strong>90 coins</strong><small>+100 EXP</small>
+                </button>
+                <p id="petMessage">答题后回来喂养你的神兽。</p>
+              </aside>
+            </div>
+
+            <div class="pet-collection-header">
+              <h3>100 个上古神兽可挑选</h3>
+              <p>当前宠物 Level 5 满级后，Locked 神兽就可以自由选择解锁。</p>
+            </div>
+            <div class="pet-grid" id="petGrid"></div>
+
+            <div class="pet-collection-header">
+              <h3>Class Pet Battle</h3>
+              <p>挑战同学的宠物。胜利可以获得 coins，失败也有少量奖励。</p>
+            </div>
+            <div class="battle-log" id="battleLog">选择一位同学开始宠物对战。</div>
+            <div class="battle-grid" id="battleGrid"></div>
+          </div>
+        </section>
+
+        <section class="screen" id="teacherScreen">
+          <div class="teacher-layout">
+            <div class="teacher-header">
+              <div>
+                <h2>Teacher Data</h2>
+                <p>这里是老师专用资料区，包含学生电话、Form、游戏模式和成绩。学生入口只显示排行榜，不显示这些详细资料。</p>
+                <p class="teacher-pin-note">Default Teacher PIN: 2026</p>
+                <p class="teacher-pin-note" id="cloudStatus">Data mode: Local only</p>
+              </div>
+              <div class="teacher-actions">
+                <button class="ghost-button light" id="exportCsvBtn" type="button">Export CSV</button>
+                <button class="danger-button" id="clearDataBtn" type="button">Clear Local Data</button>
+              </div>
+            </div>
+
+            <div class="analytics-grid">
+              <div class="metric">
+                <span>Students</span>
+                <strong id="metricStudents">0</strong>
+              </div>
+              <div class="metric">
+                <span>Sessions</span>
+                <strong id="metricSessions">0</strong>
+              </div>
+              <div class="metric">
+                <span>Average</span>
+                <strong id="metricAverage">0%</strong>
+              </div>
+              <div class="metric">
+                <span>Total XP</span>
+                <strong id="metricXp">0</strong>
+              </div>
+            </div>
+
+            <div class="data-panels">
+              <section class="data-panel">
+                <div class="panel-heading">
+                  <h3>Student Ranking</h3>
+                  <span>累计 XP</span>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Student</th>
+                        <th>Form</th>
+                        <th>Phone</th>
+                        <th>Games</th>
+                        <th>Total XP</th>
+                        <th>Best</th>
+                      </tr>
+                    </thead>
+                    <tbody id="studentTable"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="data-panel">
+                <div class="panel-heading">
+                  <h3>Recent Sessions</h3>
+                  <span>每局记录</span>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Time</th>
+                        <th>Student</th>
+                        <th>Bab</th>
+                        <th>Mode</th>
+                        <th>Score</th>
+                        <th>Accuracy</th>
+                        <th>XP</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sessionTable"></tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
